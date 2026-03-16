@@ -1,0 +1,101 @@
+# ════════════════════════════════════════════════
+#  GUARD Project — .gitignore
+#  Covers: Arduino/C++ firmware + Python desktop app
+# ════════════════════════════════════════════════
+
+
+# ── SECRETS — NEVER COMMIT THESE ────────────────
+software/data/system_config.json     # Contains Groq API key
+.env
+*.env
+
+
+# ── PYTHON ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+Pipfile.lock
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Temp / IDE runner files
+tempCodeRunnerFile.py
+*.tmp
+*.bak
+
+
+# ── RUNTIME DATA (auto-generated, can be large) ─
+software/data/location_history.csv
+software/data/system_events.csv
+location_history.csv
+temp_broadcast.mp3
+node_filters_config.json
+
+
+# ── ARDUINO / EMBEDDED ──────────────────────────
+# Arduino IDE build cache
+hardware/**/*.bin
+hardware/**/*.elf
+hardware/**/*.hex
+hardware/**/*.map
+
+# Arduino IDE auto-generated
+hardware/**/*.d
+hardware/**/*.o
+hardware/**/*.a
+
+# PlatformIO (if you switch to it later)
+hardware/**/.pio/
+hardware/**/.pioenvs/
+hardware/**/build/
+.pio/
+
+# Arduino preferences
+*.prefs
+
+
+# ── LVGL DEMO FOLDER (third-party library code) ─
+# The demos/ folder is bundled LVGL example code,
+# not your own project code. Exclude it.
+hardware/demos/
+
+
+# ── IDE / EDITOR ────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ── ARCHIVES ────────────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+Final.zip
+Hardware.zip
+
+
+# ── LOGS ────────────────────────────────────────
+*.log
+logs/

@@ -1,0 +1,4 @@
+{
+  "groq_api_key": "YOUR_GROQ_API_KEY",
+  "model": "llama3-70b-8192"
+}

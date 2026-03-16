@@ -1,0 +1,319 @@
+# GUARD — Complete GitHub Upload Guide
+# For a College Student's First Professional Repository
+
+==============================================================================
+  READ THIS FIRST — TWO CRITICAL SECURITY ISSUES FOUND IN YOUR CODE
+==============================================================================
+
+Issue 1 — Hardware (UI_Main.cpp lines 27-28):
+  Your WiFi password is hardcoded:
+    #define WIFI_SSID  "Galaxy M33 5G 4B28"
+    #define WIFI_PASS  "sssv0259"
+  ACTION: Before uploading, replace these with placeholder values.
+
+Issue 2 — Software (data/system_config.json):
+  Your Groq API key is in this file. It is already in .gitignore, but
+  NEVER manually add this file to git. Also consider revoking and
+  regenerating your Groq key at console.groq.com just to be safe.
+
+==============================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 1 — WHAT TO UPLOAD AND WHAT TO SKIP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ UPLOAD THESE
+──────────────────────────────────────────────────────
+From hardware/:
+  GUARD.ino                    ← Main firmware sketch
+  UI_Main.cpp / .h             ← BUT replace WiFi credentials first!
+  Gyro_QMI8658.cpp / .h
+  Display_ST7789.cpp / .h
+  Audio_PCM5101.cpp / .h
+  RTC_PCF85063.cpp / .h
+  Touch_CST328.cpp / .h
+  LVGL_Driver.cpp / .h
+  LVGL_Example.cpp / .h
+  LVGL_Music.cpp / .h
+  I2C_Driver.cpp / .h
+  BAT_Driver.cpp / .h
+  PWR_Key.cpp / .h
+  SD_Card.cpp / .h
+  Wireless.cpp / .h
+  hardware/README.md
+
+From software/:
+  main.py
+  requirements.txt
+  core/*.py  (all 5 Python files)
+  ui/**/*.py (all UI Python files)
+  data/automation_rules.csv
+  data/beacon_links.csv
+  data/scanner_nodes.csv
+  data/wearable_devices.csv
+  data/workers_registry.csv
+  data/system_config.json.example   ← template with fake key
+
+Root files:
+  README.md
+  .gitignore
+  LICENSE
+  CONTRIBUTING.md
+
+❌ DO NOT UPLOAD THESE
+──────────────────────────────────────────────────────
+  hardware/demos/              ← Third-party LVGL library examples, NOT your code
+  software/data/system_config.json  ← HAS YOUR GROQ API KEY
+  software/data/location_history.csv  ← Runtime data, 3MB+
+  software/data/system_events.csv    ← Runtime log data
+  temp_broadcast.mp3           ← Temporary generated file
+  **/__pycache__/              ← Python compiled cache (auto-generated)
+  **/*.pyc                     ← Python bytecode
+  venv/ or env/                ← Your local Python virtual environment
+  *.zip files                  ← The repo itself replaces these
+  tempCodeRunnerFile.py        ← VS Code temp file
+  node_filters_config.json     ← Local runtime config
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 2 — FINAL FOLDER STRUCTURE TO CREATE ON YOUR PC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Create a folder called GUARD anywhere on your computer.
+Arrange it exactly like this:
+
+GUARD/
+├── hardware/
+│   ├── GUARD.ino
+│   ├── UI_Main.cpp          ← edit WiFi credentials to placeholders first
+│   ├── UI_Main.h
+│   ├── Gyro_QMI8658.cpp
+│   ├── Gyro_QMI8658.h
+│   ├── Display_ST7789.cpp
+│   ├── Display_ST7789.h
+│   ├── Audio_PCM5101.cpp
+│   ├── Audio_PCM5101.h
+│   ├── RTC_PCF85063.cpp
+│   ├── RTC_PCF85063.h
+│   ├── Touch_CST328.cpp
+│   ├── Touch_CST328.h
+│   ├── LVGL_Driver.cpp
+│   ├── LVGL_Driver.h
+│   ├── LVGL_Example.cpp
+│   ├── LVGL_Example.h
+│   ├── LVGL_Music.cpp
+│   ├── LVGL_Music.h
+│   ├── I2C_Driver.cpp
+│   ├── I2C_Driver.h
+│   ├── BAT_Driver.cpp
+│   ├── BAT_Driver.h
+│   ├── PWR_Key.cpp
+│   ├── PWR_Key.h
+│   ├── SD_Card.cpp
+│   ├── SD_Card.h
+│   ├── Wireless.cpp
+│   ├── Wireless.h
+│   └── README.md            ← the hardware README from this package
+│
+├── software/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── ai_engine.py
+│   │   ├── api_client.py
+│   │   ├── audio_mgr.py
+│   │   ├── config.py
+│   │   └── data_mgr.py
+│   ├── ui/
+│   │   ├── __init__.py
+│   │   ├── main_window.py
+│   │   ├── styles.py
+│   │   └── views/
+│   │       ├── __init__.py
+│   │       ├── ai_panel.py
+│   │       ├── audio_cast.py
+│   │       ├── dashboard.py
+│   │       ├── device_mgr.py
+│   │       └── rtls_nodes.py
+│   └── data/
+│       ├── automation_rules.csv
+│       ├── beacon_links.csv
+│       ├── scanner_nodes.csv
+│       ├── wearable_devices.csv
+│       ├── workers_registry.csv
+│       └── system_config.json.example
+│
+├── docs/
+│
+├── .gitignore               ← from this package
+├── LICENSE                  ← from this package
+├── CONTRIBUTING.md
+└── README.md                ← from this package
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 3 — STEP-BY-STEP TERMINAL COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 0 — One-time Git setup (skip if already done)
+────────────────────────────────────────────────────
+  git config --global user.name "Your Full Name"
+  git config --global user.email "your.email@gmail.com"
+
+
+STEP 1 — Create the GitHub repository (do this on GitHub.com)
+──────────────────────────────────────────────────────────────
+  1. Go to https://github.com → click "+" → "New repository"
+  2. Name: GUARD
+  3. Description: AI-powered industrial worker safety system with ESP32-S3
+     wearable device, BLE RTLS tracking, fall detection, and Groq LLM integration
+  4. Visibility: Public (recommended — shows your work to employers)
+  5. ❌ Do NOT tick "Add a README", "Add .gitignore", or "Choose a license"
+     (you already have these files)
+  6. Click "Create repository"
+  7. Copy the URL shown — e.g. https://github.com/YOUR_USERNAME/GUARD.git
+
+
+STEP 2 — Navigate to your GUARD folder in terminal
+────────────────────────────────────────────────────
+  # Windows (Command Prompt or PowerShell):
+  cd C:\Users\YourName\Documents\GUARD
+
+  # macOS or Linux:
+  cd ~/Documents/GUARD
+
+
+STEP 3 — Initialise Git
+────────────────────────
+  git init
+
+
+STEP 4 — Add .gitignore FIRST (protects secrets)
+──────────────────────────────────────────────────
+  git add .gitignore
+  git commit -m "chore: add .gitignore"
+
+
+STEP 5 — Stage all project files
+──────────────────────────────────
+  git add .
+
+
+STEP 6 — VERIFY no secrets are staged (IMPORTANT!)
+────────────────────────────────────────────────────
+  git status
+
+  Carefully read the output. Check that these are NOT listed:
+    - software/data/system_config.json
+    - hardware/demos/  (should be excluded by .gitignore)
+    - any __pycache__ folders
+    - any .zip files
+
+  If system_config.json IS listed, run:
+    git rm --cached software/data/system_config.json
+  And make sure .gitignore has that path listed.
+
+
+STEP 7 — Make your first commit
+─────────────────────────────────
+  git commit -m "feat: initial commit — GUARD safety monitoring system (hardware + software)"
+
+
+STEP 8 — Connect to GitHub
+────────────────────────────
+  git remote add origin https://github.com/YOUR_USERNAME/GUARD.git
+
+  Verify it worked:
+  git remote -v
+  # Should show:
+  # origin  https://github.com/YOUR_USERNAME/GUARD.git (fetch)
+  # origin  https://github.com/YOUR_USERNAME/GUARD.git (push)
+
+
+STEP 9 — Push to GitHub
+─────────────────────────
+  git branch -M main
+  git push -u origin main
+
+  When prompted:
+    Username: your GitHub username
+    Password: your Personal Access Token (NOT your GitHub password)
+
+  To create a Personal Access Token:
+    GitHub → Settings → Developer settings → Personal access tokens
+    → Tokens (classic) → Generate new token
+    → Select scope: "repo" → Generate → Copy and paste as password
+
+
+STEP 10 — Verify on GitHub
+────────────────────────────
+  Open: https://github.com/YOUR_USERNAME/GUARD
+  You should see your files and the README rendered. Done! 🎉
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 4 — GITHUB REPOSITORY DESCRIPTION AND TAGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After pushing, go to your repo page on GitHub and click the ⚙️ gear icon
+next to "About" on the right side. Add:
+
+Description:
+  AI-powered industrial worker safety system featuring an ESP32-S3 wearable
+  with BLE RTLS tracking, fall detection, fatigue monitoring, and a Python
+  desktop app with Groq LLM integration.
+
+Website: (leave blank or add a demo link later)
+
+Topics (tags) — add these one by one:
+  esp32
+  esp32-s3
+  arduino
+  iot
+  ble
+  lvgl
+  worker-safety
+  rtls
+  fall-detection
+  python
+  customtkinter
+  groq
+  llm
+  embedded-systems
+  wearable
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 5 — ONGOING WORKFLOW (after initial push)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Every time you make changes to your code:
+
+  git status              # see what changed
+  git add .               # stage everything
+  git commit -m "fix: correct fall detection threshold"
+  git push                # upload to GitHub
+
+Good commit message prefixes:
+  feat:     new feature
+  fix:      bug fix
+  docs:     documentation change
+  refactor: code reorganisation
+  chore:    build/config changes
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK REFERENCE — MOST USEFUL GIT COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  git init                       Start tracking a folder
+  git status                     See changed / staged files
+  git add .                      Stage all changes
+  git add path/to/file           Stage one file
+  git commit -m "message"        Save a snapshot
+  git push                       Upload to GitHub
+  git pull                       Download latest from GitHub
+  git log --oneline              See commit history
+  git diff                       See line-by-line changes
+  git rm --cached <file>         Unstage a file (keep local copy)

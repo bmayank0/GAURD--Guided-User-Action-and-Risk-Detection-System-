@@ -1,0 +1,9 @@
+{
+  "groq_api_key": "YOUR_GROQ_API_KEY",
+  "fatigue_thresholds": {
+    "warn": 30,
+    "high": 12000,
+    "crit": 16000,
+    "cooldown": 1800
+  }
+}
