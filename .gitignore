@@ -99,3 +99,4 @@ Hardware.zip
 # ── LOGS ────────────────────────────────────────
 *.log
 logs/
+Hardware/GUARD/demos/
